@@ -1,0 +1,16 @@
+{
+  "metros": [
+    {"slug": "houston", "name": "Houston", "primary_city": "HOUSTON",
+     "cities": ["HOUSTON"],
+     "counties": ["HARRIS", "FORT BEND", "MONTGOMERY", "BRAZORIA", "GALVESTON", "LIBERTY", "WALLER", "CHAMBERS"]},
+    {"slug": "san-antonio", "name": "San Antonio", "primary_city": "SAN ANTONIO",
+     "cities": ["SAN ANTONIO"],
+     "counties": ["BEXAR", "COMAL", "GUADALUPE", "MEDINA", "WILSON", "KENDALL", "ATASCOSA", "BANDERA"]},
+    {"slug": "austin", "name": "Austin", "primary_city": "AUSTIN",
+     "cities": ["AUSTIN"],
+     "counties": ["TRAVIS", "WILLIAMSON", "HAYS", "BASTROP", "CALDWELL"]},
+    {"slug": "dallas-fort-worth", "name": "Dallas–Fort Worth", "primary_city": "DALLAS",
+     "cities": ["DALLAS", "FORT WORTH"],
+     "counties": ["DALLAS", "TARRANT", "COLLIN", "DENTON", "ELLIS", "ROCKWALL", "KAUFMAN", "PARKER", "JOHNSON"]}
+  ]
+}
