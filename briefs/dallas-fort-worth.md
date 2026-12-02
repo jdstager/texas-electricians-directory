@@ -50,7 +50,11 @@ https://texaselectriciansdirectory.com/county/dallas/
 Happy to send the underlying CSV or a custom cut for your coverage area. No cost — and I'm not
 asking for a link. If the numbers are useful, use them.
 
-{{your name}} · claims@texaselectriciansdirectory.com
+John Duse Stager
+claims@texaselectriciansdirectory.com
+
+(Send from the mailbox at that address if it exists; otherwise send from your own address and
+ add: Reply-To: claims@texaselectriciansdirectory.com)
 ```
 
 ## Who to send it to (find, don't guess)
