@@ -37,7 +37,9 @@
   "indexnow_key_location": "https://texaselectriciansdirectory.com/aa96358da4514f9c922b876ebb75dcc3.txt",
   "canonical_base": "https://texaselectriciansdirectory.com/",
   "d0": "2026-10-08",
-  "claims_enabled": false,
+  "claims_enabled": true,
   "contact_email": "",
-  "custom_domain": "texaselectriciansdirectory.com"
+  "custom_domain": "texaselectriciansdirectory.com",
+  "ads_enabled": true,
+  "contact_form_action": ""
 }
