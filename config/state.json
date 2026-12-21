@@ -42,5 +42,6 @@
   "custom_domain": "texaselectriciansdirectory.com",
   "ads_enabled": true,
   "contact_form_action": "",
-  "owner_name": "John Duse Stager"
+  "owner_name": "John Duse Stager",
+  "city_only_licenses": [{"class": "Electrical Contractor", "number": "40542"}]
 }
