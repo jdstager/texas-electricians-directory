@@ -77,6 +77,19 @@ def main():
             page += 1
         print(f"{sub}: {total} rows total")
 
+    # The dataset's own "last changed" timestamp — the honest basis for the page's "as of" date.
+    # File mtimes cannot be used: CI checks out fresh files, so they always read as "now".
+    try:
+        _cat = json.load(urlopen(Request("https://data.texas.gov/api/views/7358-krk7.json", headers=UA), timeout=120))
+        _ts = _cat.get("rowsUpdatedAt")
+        if _ts:
+            from datetime import datetime as _dt, timezone as _tz
+            _d = _dt.fromtimestamp(_ts, _tz.utc).date().isoformat()
+            (RAW / "dataset_updated.txt").write_text(_d + "\n")
+            print(f"dataset last updated by the publisher: {_d}")
+    except Exception as e:
+        print(f"could not read dataset metadata (keeping the previous data date): {e}")
+
 
 if __name__ == "__main__":
     main()

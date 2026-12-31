@@ -175,10 +175,17 @@ def main():
         print(f"{n:6d}  {c}")
     # as_of must describe the DATA, not when this script ran. Before 2026-12-31 it was TODAY, so the
     # site claimed a fresh registry date while pull_data.py was silently reusing cached downloads.
-    _raw = sorted(RAW.glob("tdlr_*.json"))
-    _dates = [date.fromtimestamp(f.stat().st_mtime) for f in _raw]
+    # Prefer the publisher's own "last changed" date (pull_data writes it); file mtimes are only a
+    # local fallback because a fresh CI checkout stamps every file with the checkout time.
+    _stamp = RAW / "dataset_updated.txt"
+    if _stamp.exists() and _stamp.read_text().strip():
+        _as_of = _stamp.read_text().strip()
+    else:
+        _raw = sorted(RAW.glob("tdlr_*.json"))
+        _dates = [date.fromtimestamp(f.stat().st_mtime) for f in _raw]
+        _as_of = min(_dates).isoformat() if _dates else TODAY.isoformat()
     coverage = {
-        "as_of": (min(_dates).isoformat() if _dates else TODAY.isoformat()),
+        "as_of": _as_of,
         "stats": stats,
         "unique_licenses": len(licenses),
         "unique_business_entities": len(entities),
