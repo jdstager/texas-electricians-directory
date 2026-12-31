@@ -7,8 +7,9 @@ Outputs: data/clean/licenses_active_tx.csv.gz
          data/clean/city_counts.csv
          data/clean/coverage_report.json (stdout too)
 
-As-of date: today at run time. Rows whose license has expired are dropped
-(methodology page will state the as-of date per build).
+As-of date: the publisher's own "last updated" date, written by pull_data.py to
+data/raw/dataset_updated.txt (file mtime is only a local fallback — a fresh CI checkout stamps every
+file with the checkout time). Rows whose license has expired are dropped.
 """
 import csv, glob, gzip, json, re, sys, time
 from datetime import date, datetime
