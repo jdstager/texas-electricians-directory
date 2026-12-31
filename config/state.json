@@ -54,5 +54,6 @@
     }
   ],
   "quote_enabled": false,
-  "content_updated": "2026-12-31"
+  "content_updated": "2026-12-31",
+  "min_published_businesses": 5000
 }

@@ -195,6 +195,23 @@ def main():
         "cities_ge5": sum(1 for _, n in city_counts.items() if n >= 5),
         "top40": city_sorted[:40],
     }
+    # ---- publish guard -----------------------------------------------------
+    # A truncated or failed registry pull must fail the build, not publish a shrunken site.
+    # Observed 2026-12-31: pruning the raw pull to 200 rows gave 174 businesses, prep exited 0, and the
+    # next build would have deleted ~10,700 pages and 404'd them. The floor lives in config so it can be
+    # raised deliberately when the registry legitimately grows or shrinks.
+    _cfg = {}
+    try:
+        _cfg = json.loads((ROOT / "config" / "state.json").read_text(encoding="utf-8"))
+    except Exception:
+        pass
+    _floor = int(_cfg.get("min_published_businesses") or 5000)
+    if len(entities) < _floor:
+        sys.stderr.write(
+            f"REFUSING TO PUBLISH: only {len(entities):,} businesses after clean-up "
+            f"(floor {_floor:,}, config key min_published_businesses).\n"
+            "The registry pull is almost certainly truncated — fix the data, do not lower the floor.\n")
+        sys.exit(3)
     (CLEAN / "coverage_report.json").write_text(json.dumps(coverage, indent=1))
 
     out = CLEAN / "licenses_active_tx.csv.gz"
