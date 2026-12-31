@@ -173,8 +173,12 @@ def main():
     city_sorted = sorted(city_counts.items(), key=lambda x: -x[1])
     for c, n in city_sorted[:40]:
         print(f"{n:6d}  {c}")
+    # as_of must describe the DATA, not when this script ran. Before 2026-12-31 it was TODAY, so the
+    # site claimed a fresh registry date while pull_data.py was silently reusing cached downloads.
+    _raw = sorted(RAW.glob("tdlr_*.json"))
+    _dates = [date.fromtimestamp(f.stat().st_mtime) for f in _raw]
     coverage = {
-        "as_of": TODAY.isoformat(),
+        "as_of": (min(_dates).isoformat() if _dates else TODAY.isoformat()),
         "stats": stats,
         "unique_licenses": len(licenses),
         "unique_business_entities": len(entities),

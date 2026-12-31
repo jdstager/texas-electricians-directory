@@ -15,6 +15,7 @@ RAW.mkdir(parents=True, exist_ok=True)
 BASE = "https://data.texas.gov/resource/7358-krk7.json"
 SUBTYPES = ["EC", "JE", "ME"]
 PAGE = 50000
+FRESH_HOURS = 20   # re-fetch anything older than this; CI runs daily
 UA = {"User-Agent": "texas-electricians-directory build (contact: repo owner)"}
 
 
@@ -31,29 +32,47 @@ def fetch(url, tries=3):
             time.sleep(5)
 
 
+def is_fresh(path, hours=FRESH_HOURS):
+    import time
+    return path.exists() and (time.time() - path.stat().st_mtime) < hours * 3600
+
+
 def main():
-    only = sys.argv[1:] or SUBTYPES
+    force = "--refresh" in sys.argv
+    only = [a for a in sys.argv[1:] if not a.startswith("-")] or SUBTYPES
     for sub in only:
+        first = RAW / f"tdlr_{sub}_0.json"
+        if not force and is_fresh(first):
+            print(f"{sub}: cached copy is less than {FRESH_HOURS}h old, skipping")
+            continue
         page = 0
         total = 0
         while True:
             out = RAW / f"tdlr_{sub}_{page}.json"
-            if out.exists():
-                try:
-                    cur = json.load(open(out))
-                except Exception:
-                    cur = None
-                if cur is not None and len(cur) < PAGE:
-                    total += len(cur)
-                    print(f"{sub}: page {page} already complete ({len(cur)} rows)")
-                    break
             url = f"{BASE}?$limit={PAGE}&$offset={page*PAGE}&license_subtype={sub}&$order=license_number"
             print(f"{sub}: fetching page {page} ...", flush=True)
             rows = fetch(url)
-            out.write_text(json.dumps(rows))
+            payload = json.dumps(rows)
+            if out.exists():
+                try:
+                    if out.read_text() == payload:
+                        print(f"{sub}: page {page} unchanged ({len(rows)} rows) — keeping the old file date")
+                        total += len(rows)
+                        if len(rows) < PAGE:
+                            break
+                        page += 1
+                        continue
+                except OSError:
+                    pass
+            out.write_text(payload)
             total += len(rows)
             print(f"{sub}: page {page} -> {len(rows)} rows (running {total})")
             if len(rows) < PAGE:
+                stale = page + 1
+                while (RAW / f"tdlr_{sub}_{stale}.json").exists():
+                    (RAW / f"tdlr_{sub}_{stale}.json").unlink()
+                    print(f"{sub}: removed stale page {stale} from an earlier larger pull")
+                    stale += 1
                 break
             page += 1
         print(f"{sub}: {total} rows total")
