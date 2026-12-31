@@ -421,7 +421,8 @@ Cities with three or more licensed businesses have their own page; smaller towns
 <a href="{up(3)}electricians/index.html">Cities</a> ›
 <a href="{'../../index.html' if city_page_exists else (up(3) + f'county/{slugify(county)}/index.html' if county else up(3) + 'electricians/index.html')}">{ESCAPE(disp)}</a> › {ESCAPE(e["name"])}</div>
 <h1>{ESCAPE(e["name"])}</h1>
-<p class="lede">{ESCAPE(disp)}, {STATE} —{owner_block} {' · '.join(e["classes"])} — {CONFIG['agency_name']} registry as of {AS_OF}.</p>
+<p class="lede">{ESCAPE(disp)}, {STATE} — {' · '.join(e["classes"])} — {CONFIG['agency_name']} registry as of {AS_OF}.</p>
+{owner_block}
 <ul class="plain">
 {location_row}
 <li><span class="name">Phone</span><span class="meta">{(fmt_phone(e["phone"]) and f'<a href="tel:{e["phone"]}">{fmt_phone(e["phone"])}</a>') or "none on file — verify with the business directly"}</span></li>
