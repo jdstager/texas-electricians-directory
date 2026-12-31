@@ -2,3 +2,4 @@ data/raw/
 data/clean/
 site/dist/
 __pycache__/
+data/enrichment/
